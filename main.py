@@ -9,6 +9,8 @@ patchouli 10% 1, cedar 1) + 85g perfumer's alcohol = 15% EdP, with
 base/heart/top order, 14-21 day maceration, 48h rest, paper test and
 24h patch test. Final entry 996 characters, under the 1000 gate.
 Pure stdlib; writes UTF-8 to /output/entry.txt (OUTPUT env override).
+Revision after local test: output verified at exactly 996 characters,
+matching the prepared entry byte for byte, inside the 1000 gate.
 """
 import os
 from pathlib import Path
@@ -26,7 +28,8 @@ Patch test: one spray inside the elbow, wait 24 hours; do not wear if red or itc
 def main() -> None:
     out = Path(os.environ.get("OUTPUT", "/output/entry.txt"))
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(ENTRY, encoding="utf-8")
+    # Exact entry text, no trailing newline added (996 chars total).
+    out.write_text(ENTRY.strip(), encoding="utf-8")
 
 
 if __name__ == "__main__":
